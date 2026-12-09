@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest permitted k and h are both 2, and a must exceed k. The target permits d = 1 and places no further bound on h or d.",
+      "clause": "parameters",
+      "conclusion": "The set equality is required for each admissible tuple, including every positive d coprime to a.",
+      "definitions": "Nat.Coprime a d is the equality gcd(a,d) = 1. The natural domain and the strict positivity premises encode positive integers.",
+      "dependencies": "Mathlib's Nat.Coprime and the usual natural order suffice to express the hypothesis inherited from the numerical monoid family.",
+      "hypotheses": "Section 3 supplies coprimality and the strict bounds on k and h. Positivity of a, h and k also follows from those strict bounds.",
+      "nonvacuity": "The tuple (a,h,d,k) = (3,2,2,2) satisfies the positivity and strict bounds and has gcd(3,2) = 1.",
+      "quantifiers": "All four parameters are universally quantified over the naturals and then restricted by the displayed implications.",
+      "scope_and_credit": "The standing domain appears in Narayan's §3 on p. 2 and applies to the expanded tuple specified in Conjecture 18.3 on p. 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index 1 gives ah and the last index k+1 gives ah+kd. The separate zero branch handles a before index subtraction.",
+      "clause": "expanded-tuple",
+      "conclusion": "The generator function returns precisely the ordered tuple in Conjecture 18.3, with k+2 distinct entries.",
+      "definitions": "The zero branch defines g₀ = a. The positive branch gives gᵢ = ah+(i−1)d and therefore preserves the coordinate for ah.",
+      "dependencies": "Fin (k+2) fixes the index set. The entry expression uses natural multiplication, addition and predecessor on the positive indices.",
+      "hypotheses": "The restrictions a>0, h>1 and d>0 make the entries positive and the successive arithmetic entries strictly increasing.",
+      "nonvacuity": "The tuple (3,6,8,10) illustrates all four entries at k=2. The coordinate 6 can occur alone or be replaced by two copies of 3.",
+      "quantifiers": "For each admissible parameter tuple the formula gives an entry at every index i from 0 through k+1.",
+      "scope_and_credit": "Narayan explicitly includes ah in the displayed tuple on p. 22. Theorem 12.1 on p. 17 uses the original tuple from §3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 exactly the zero vector satisfies the equation for positive generators. An unrepresented n has empty Z g n.",
+      "clause": "coordinate-factorizations",
+      "conclusion": "A vector is a factorization exactly when its weighted sum equals n. Representability of n means that this set is nonempty.",
+      "definitions": "Membership in Z g n is the weighted sum equation, with a separate nonnegative multiplicity for each displayed generator.",
+      "dependencies": "The weighted sum uses BigOperators on Fin p. The target supplies the expanded tuple directly to Z through the length and delta definitions.",
+      "hypotheses": "At the target instance p equals k+2, and all generator entries are positive by the standing assumptions.",
+      "nonvacuity": "The zero vector represents zero, and for n=ah both the single ah coordinate and h copies of a satisfy the sum equation.",
+      "quantifiers": "At every natural n, the set ranges over all natural-valued functions on the entire index set of the given tuple.",
+      "scope_and_credit": "Narayan gives the coordinate sum equation in §3 on p. 2. Conjecture 18.3 on p. 22 supplies the expanded index set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0 the length set is {0}. For unrepresented n the image is empty. Equal lengths contribute a single set member.",
+      "clause": "length-set",
+      "conclusion": "Membership in L g n means existence of a factorization of n with that length, which is the set used for consecutive gaps.",
+      "definitions": "The function sums all coordinate multiplicities once. Its set image identifies equal lengths attained by multiple vectors.",
+      "dependencies": "The definition uses the finite coordinate sum and set image of the preceding definition Z. Both use the same index set.",
+      "hypotheses": "The input to the image is the full coordinate factorization set at a fixed n for the same generating tuple.",
+      "nonvacuity": "At n=ah the two factorizations consisting of one ah and h copies of a contribute the distinct lengths 1 and h.",
+      "quantifiers": "For each n and each z in Z g n, the image includes the natural length assigned to z.",
+      "scope_and_credit": "The length and its image set are defined in §3 on p. 3. The expanded tuple on p. 22 determines the factorizations being measured.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and singleton length sets contribute no gap. The strict order excludes repeated endpoints and makes natural subtraction exact.",
+      "clause": "successive-positive-gaps",
+      "conclusion": "The resulting set is the union of all adjacent length gaps over the represented naturals, with no upper bound on n.",
+      "definitions": "Successive means l₁<l₂ and absence of any member of L g n strictly between them. The gap is their positive difference.",
+      "dependencies": "The condition uses the set image L and the discrete order on natural lengths. Intermediacy is tested against the same L g n.",
+      "hypotheses": "Both endpoints must belong to one length set, which provides representability of n without an additional predicate.",
+      "nonvacuity": "At the admissible tuple (3,6,8,10), value 6 has lengths 1 and 2. Their succession supplies an actual positive gap.",
+      "quantifiers": "A gap has existential witnesses n and two lengths, with a universal exclusion of intermediate lengths at that same n.",
+      "scope_and_credit": "Definition 3.1 on p. 3 is read with the Introduction's successive distinct lengths and the union over represented elements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If e=d the initial state is already terminal. Otherwise the strictly decreasing positive sums guarantee eventual equality.",
+      "clause": "euclidean-states",
+      "conclusion": "Each unequal step preserves positive coordinates and decreases their sum. At equality the Lean recurrence fixes that state.",
+      "definitions": "The initial state is (e,d). Each unequal state keeps the smaller coordinate and subtracts it from the larger coordinate.",
+      "dependencies": "The recursion uses natural subtraction under a strict inequality in either branch. Equality uses the unchanged input pair.",
+      "hypotheses": "In the conjecture, h>1 gives e=h−1>0 and d>0 supplies the other positive initial coordinate.",
+      "nonvacuity": "For (e,d)=(1,2) the first step gives (1,1), and subsequent steps retain that pair.",
+      "quantifiers": "For each positive input pair, recursion gives a state at index zero and at each subsequent natural index.",
+      "scope_and_credit": "Narayan defines the two subtractive steps and termination at equality in Definition 3.2 on p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When e=d the set is the singleton containing e. For unequal inputs the fixed terminal pair contributes the final common value.",
+      "clause": "euclidean-values",
+      "conclusion": "The definition includes both coordinates at the initial and terminal states, and repeated states contribute only existing members.",
+      "definitions": "The set contains positive coordinate values seen along the subtractive trajectory from the given ordered pair.",
+      "dependencies": "This set is defined using euclidState and projections from a pair. Positivity is explicit in the membership predicate.",
+      "hypotheses": "The conjecture calls E with e=h−1 and d, which are both positive under its hypotheses.",
+      "nonvacuity": "Both starting coordinates are witnessed by index zero. In particular E(1,2) contains 2 by its second coordinate.",
+      "quantifiers": "For a positive natural q, membership asks for any natural state index and either coordinate equal to q.",
+      "scope_and_credit": "The abstract on p. 1 calls E the values arising in the algorithm. Definition 3.2 and the frozen README specify the visited states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest a at k=2 is a=3, which is in scope. The endpoint choices h=2 and k=2 are also in scope.",
+      "clause": "universal-equality",
+      "conclusion": "Equality of sets states both inclusions. The frozen proposition expresses the affirmative assertion of Narayan's question.",
+      "definitions": "The left side is the expanded tuple's global positive-gap set and the right side is the subtractive Euclidean value set for e=h−1 and d.",
+      "dependencies": "The frozen equality uses the seven local definitions and Mathlib. The separate proposed disproof imports the fixed TrureTuring result.",
+      "hypotheses": "The antecedents are exactly the positive integer domain and the §3 coprimality and strict parameter bounds.",
+      "nonvacuity": "At (3,2,2,2), the left set is {1} and the right set contains 2. This provides an admissible, decisive instance.",
+      "quantifiers": "The proposition requires equality for every admissible quadruple. A single admissible instance with unequal sets refutes that universal statement.",
+      "scope_and_credit": "Ashwin Narayan poses the equality in Conjecture 18.3. The TrureTuring theorem result establishes the later universal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "677aa16cbc1c26245f85d188f3c90aef78ab42f5668015dca8d9577c671ede60",
+  "repository": "lean4human/L4H-20261209-095126-BB28-NarayanExpandedGeneratorDeltaSet",
+  "reviewer_operation": "site-review-Q-fj_IYNkMLtkuiuZsxTT7Sgx7z58zQlkHKgJFMjrjs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clause pairs cover the frozen README's complete mathematical statement and assumptions and the corresponding Target definitions. Conjecture 18.3 on p. 22 supplies the expanded tuple and equality. Section 3 on pp. 2–3 supplies the standing parameter conditions, coordinate equation, lengths and subtractive steps. The Introduction's successive distinct lengths and the union over represented values give the ordered positive-gap reading of Definition 3.1, whose displayed formula leaves s unbound and omits explicit endpoint order. Definition 3.2's initialization is read as the pair (e,d), consistent with the abstract and e=h−1 in §3. On the admitted positive inputs every unequal step decreases the sum and preserves positivity, and fixing the terminal pair preserves the set of visited coordinates. The proof obligation is the full affirmative equality, and the separate pinned refutation negates it.",
+  "source_digest": "0da4c3eb6c2a4d0969db3572516db86b83c605cd7923d6a3ba54722b0b87bc19",
+  "target_id": "proposition"
+}
