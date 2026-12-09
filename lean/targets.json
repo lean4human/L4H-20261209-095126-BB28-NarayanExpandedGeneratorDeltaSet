@@ -24,6 +24,30 @@
           "value": "这个等式检验保留冗余生成元 ah 的分解坐标时，减法欧几里得算法能否刻画全部相邻长度差。"
         }
       },
+      "review": {
+        "boundary_cases": "The admissible domain includes k=2 and h=2. Value zero has only length zero and contributes no gap. An equal initial Euclidean pair contributes its common positive value.",
+        "correspondence": {
+          "conclusion": "The proposition requires equality of the expanded tuple's global delta set and E(h−1,d) for every permitted choice of parameters.",
+          "correspondence": "Fin (k+2) indexes all entries including ah. The weighted-sum fiber and length image feed the strict adjacent-gap predicate. Euclidean recursion fixes the equal pair and therefore contributes exactly its finite trajectory's coordinate values.",
+          "definitions": "Use nonnegative multiplicities in every displayed coordinate, sum them for lengths, and take positive gaps between successive distinct lengths over all represented values. E(e,d) collects positive coordinates on the subtractive Euclidean trajectory.",
+          "hypotheses": "The target uses positive integral a,h,d,k with gcd(a,d)=1, 1<k<a and 1<h, the parameter domain inherited from §3.",
+          "reviewer": "site-review-Q-fj_IYNkMLtkuiuZsxTT7Sgx7z58zQlkHKgJFMjrjs",
+          "scope": "The target is the expanded-tuple conjecture on p. 22. The main theorem on p. 17 concerns the original atom tuple, and Conjectures 18.1 and 18.2 concern the catenary spectrum.",
+          "source_statement": "Ashwin Narayan's arXiv:2610.02495v1, §18, Conjecture 18.3, p. 22, displays the tuple (a, ah, ah+d, …, ah+kd) and asserts Δ(Sₕ)=E(e,d). Section 3 sets e=h−1."
+        },
+        "dependencies": "The target uses Mathlib natural arithmetic, finite sums and set image. The proposed proof imports a fixed TrureTuring refutation of the same universal equality.",
+        "domains": "The four parameters are positive naturals. Represented values, coordinate multiplicities, lengths, positive gap sizes and Euclidean coordinates are natural numbers.",
+        "evidence": {
+          "audit_sha256": "ff20a68ebc2d348e5e2dcb7ef0c04e2b78d3b974d2d6b65b4d644bf5045833c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "677aa16cbc1c26245f85d188f3c90aef78ab42f5668015dca8d9577c671ede60"
+        },
+        "nonvacuity": "The admissible tuple (3,2,2,2) gives the expanded tuple (3,6,8,10). Both lengths 1 and 2 occur at value 6, and the initial Euclidean pair is (1,2).",
+        "preparer": "site-publication-46a847f2b7ddb2486181c977b30f1d30429cd5b1",
+        "reviewer": "site-review-Q-fj_IYNkMLtkuiuZsxTT7Sgx7z58zQlkHKgJFMjrjs",
+        "source_sha256": "0da4c3eb6c2a4d0969db3572516db86b83c605cd7923d6a3ba54722b0b87bc19",
+        "target_digest": "ccace67d7e69608cdced159b72a99998cdbc28c73dfa4c312bfe1f2afbe02367"
+      },
       "source": {
         "authors": [
           "Ashwin Narayan"
@@ -34,7 +58,7 @@
         "revision": "46a847f2b7ddb2486181c977b30f1d30429cd5b1",
         "sha256": "0da4c3eb6c2a4d0969db3572516db86b83c605cd7923d6a3ba54722b0b87bc19"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ccace67d7e69608cdced159b72a99998cdbc28c73dfa4c312bfe1f2afbe02367"
     }
   }
