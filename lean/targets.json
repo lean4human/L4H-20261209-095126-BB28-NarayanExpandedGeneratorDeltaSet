@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-095126-BB28-NarayanExpandedGeneratorDeltaSet",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $a,h,d,k$ with $\\gcd(a,d)=1$, $1<k<a$, and $h>1$, let $g=(a,ah,ah+d,\\ldots,ah+kd)$ be the displayed generating tuple. Write $\\Delta_g$ for the delta set computed using the coordinates of $g$, and write $E(h-1,d)$ for the set of positive coordinates visited by the subtractive Euclidean algorithm starting at $(h-1,d)$. Does the following equality hold for every such choice of $a,h,d,k$?\n\n$$\\Delta_g=E(h-1,d).$$",
+          "title": "Narayan’s Conjecture 18.3 on the Delta Set of the Expanded Generating Tuple",
+          "value": "The equality tests whether the Euclidean algorithm captures all successive length gaps when the factorization coordinates include the redundant generator ah."
+        },
+        "zh": {
+          "statement": "设 $a,h,d,k$ 为正整数，满足 $\\gcd(a,d)=1$、$1<k<a$ 和 $h>1$。令 $g=(a,ah,ah+d,\\ldots,ah+kd)$。记 $\\Delta_g$ 为按 $g$ 的坐标计算的差值集，记 $E(h-1,d)$ 为从 $(h-1,d)$ 出发的减法欧几里得算法所经过的正坐标值组成的集合。对每组满足条件的 $a,h,d,k$，下式是否成立？\n\n$$\\Delta_g=E(h-1,d).$$",
+          "title": "Narayan 关于扩充生成元组差值集的猜想 18.3",
+          "value": "这个等式检验保留冗余生成元 ah 的分解坐标时，减法欧几里得算法能否刻画全部相邻长度差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ashwin Narayan"
+        ],
+        "locator": "Section 18, p. 22, Conjecture 18.3, the equality for the tuple containing ah.",
+        "path": "README.md",
+        "prior_credit": "Ashwin Narayan posed the equality as Conjecture 18.3 in arXiv:2610.02495v1. TrureTuring's D5.S3.Arith.Additive.NarayanExpandedGeneratorDeltaRefutation.result at 837f9c718ae0607cf45876459311ba4677717d22 later refuted the universal assertion. The tuple (3,6,8,10) has delta set {1} by a length-normalization argument over all represented values, while E(1,2) contains 2.",
+        "revision": "46a847f2b7ddb2486181c977b30f1d30429cd5b1",
+        "sha256": "0da4c3eb6c2a4d0969db3572516db86b83c605cd7923d6a3ba54722b0b87bc19"
+      },
+      "state": "preparing",
+      "target_digest": "ccace67d7e69608cdced159b72a99998cdbc28c73dfa4c312bfe1f2afbe02367"
+    }
+  }
 }
