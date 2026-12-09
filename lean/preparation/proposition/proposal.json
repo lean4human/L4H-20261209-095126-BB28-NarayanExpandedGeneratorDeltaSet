@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $a,h,d,k$ with $\\gcd(a,d)=1$, $1<k<a$, and $h>1$",
+      "id": "parameters",
+      "lean_fragment": "∀ a h d k : ℕ, 0 < a → 0 < h → 0 < d → 0 < k →\n    Nat.Coprime a d → 1 < k → k < a → 1 < h →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $g=(a,ah,ah+d,\\ldots,ah+kd)$ be the displayed generating tuple.",
+      "id": "expanded-tuple",
+      "lean_fragment": "def NarayanExpandedDelta.generators (a h d k : ℕ) (i : Fin (k + 2)) : ℕ :=\n  if i.val = 0 then a else a * h + (i.val - 1) * d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each represented $n\\ge 0$, a factorization is a tuple $z\\in\\mathbb{N}_0^{k+2}$ with $\\sum_{i=0}^{k+1} z_i g_i=n$. The coordinate for $ah$ is retained.",
+      "id": "coordinate-factorizations",
+      "lean_fragment": "def NarayanExpandedDelta.Z {p : ℕ} (g : Fin p → ℕ) (n : ℕ) : Set (Fin p → ℕ) :=\n  {z | ∑ i, z i * g i = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L_g(n)$ consist of all lengths $\\sum_{i=0}^{k+1} z_i$ of these factorizations.",
+      "id": "length-set",
+      "lean_fragment": "def NarayanExpandedDelta.L {p : ℕ} (g : Fin p → ℕ) (n : ℕ) : Set ℕ :=\n  (fun z : Fin p → ℕ => ∑ i, z i) '' NarayanExpandedDelta.Z g n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $\\Delta_g$ consists of all $l_2-l_1$ with $l_1<l_2$ in $L_g(n)$ and no length strictly between them in $L_g(n)$, taken over every represented $n$.",
+      "id": "successive-positive-gaps",
+      "lean_fragment": "def NarayanExpandedDelta.delta {p : ℕ} (g : Fin p → ℕ) : Set ℕ :=\n  {q | ∃ n l₁ l₂ : ℕ, l₁ ∈ NarayanExpandedDelta.L g n ∧\n    l₂ ∈ NarayanExpandedDelta.L g n ∧ l₁ < l₂ ∧ q = l₂ - l₁ ∧\n    ∀ l : ℕ, l ∈ NarayanExpandedDelta.L g n → ¬ (l₁ < l ∧ l < l₂)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $E(h-1,d)$, at each step subtract the smaller coordinate from the larger until they are equal.",
+      "id": "euclidean-states",
+      "lean_fragment": "def NarayanExpandedDelta.euclidStep (s : ℕ × ℕ) : ℕ × ℕ :=\n  if s.2 < s.1 then (s.1 - s.2, s.2)\n  else if s.1 < s.2 then (s.1, s.2 - s.1)\n  else s\n\n/-- The subtractive Euclidean states starting at `(e, d)`. -/\ndef NarayanExpandedDelta.euclidState (e d : ℕ) : ℕ → ℕ × ℕ\n  | 0 => (e, d)\n  | i + 1 => NarayanExpandedDelta.euclidStep (NarayanExpandedDelta.euclidState e d i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write $E(h-1,d)$ for the set of positive coordinates visited by the subtractive Euclidean algorithm starting at $(h-1,d)$.",
+      "id": "euclidean-values",
+      "lean_fragment": "def NarayanExpandedDelta.E (e d : ℕ) : Set ℕ :=\n  {q | 0 < q ∧ ∃ i : ℕ,\n    (NarayanExpandedDelta.euclidState e d i).1 = q ∨\n    (NarayanExpandedDelta.euclidState e d i).2 = q}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following equality hold for every such choice of $a,h,d,k$?\n\n$$\\Delta_g=E(h-1,d).$$",
+      "id": "universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a h d k : ℕ, 0 < a → 0 < h → 0 < d → 0 < k →\n    Nat.Coprime a d → 1 < k → k < a → 1 < h →\n      NarayanExpandedDelta.delta (NarayanExpandedDelta.generators a h d k) =\n        NarayanExpandedDelta.E (h - 1) d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-46a847f2b7ddb2486181c977b30f1d30429cd5b1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement gives ah its own coordinate, forms the set of distinct lengths at every represented value, and states the equality with the positive Euclidean coordinates for every admissible tuple.",
+      "credit": "Ashwin Narayan poses Conjecture 18.3 in arXiv:2610.02495v1. The pinned TrureTuring theorem later refutes it at (a,h,d,k)=(3,2,2,2) by proving that the expanded tuple has only unit gaps.",
+      "motivation": "Retaining the redundant generator ah changes the possible factorization lengths. Conjecture 18.3 asks whether the Euclidean values capture all successive length gaps for the expanded tuple.",
+      "statement": "For positive integers $a,h,d,k$ with $\\gcd(a,d)=1$, $1<k<a$, and $h>1$, let $g=(a,ah,ah+d,\\ldots,ah+kd)$ be the displayed generating tuple. Write $\\Delta_g$ for the delta set computed using the coordinates of $g$, and write $E(h-1,d)$ for the set of positive coordinates visited by the subtractive Euclidean algorithm starting at $(h-1,d)$. Does the following equality hold for every such choice of $a,h,d,k$?\n\n$$\\Delta_g=E(h-1,d).$$",
+      "title": "Narayan’s Conjecture 18.3 on the Delta Set of the Expanded Generating Tuple"
+    },
+    "zh": {
+      "contribution": "Lean 为 ah 保留独立坐标，对每个可表示的数形成不同分解长度的集合，并对每组允许参数陈述正相邻长度差集合与欧几里得数值集合的等式。",
+      "credit": "Ashwin Narayan 在 arXiv:2610.02495v1 中提出猜想 18.3。固定的 TrureTuring 声明在参数 (3,2,2,2) 下证明扩充元组的全局差值集为 {1}，从而否证该猜想。",
+      "motivation": "保留冗余生成元 ah 会改变可取得的分解长度。猜想 18.3 询问减法欧几里得算法所得数值能否刻画扩充元组的全部相邻长度差。",
+      "statement": "设 $a,h,d,k$ 为正整数，满足 $\\gcd(a,d)=1$、$1<k<a$ 和 $h>1$。令 $g=(a,ah,ah+d,\\ldots,ah+kd)$。记 $\\Delta_g$ 为按 $g$ 的坐标计算的差值集，记 $E(h-1,d)$ 为从 $(h-1,d)$ 出发的减法欧几里得算法所经过的正坐标值组成的集合。对每组满足条件的 $a,h,d,k$，下式是否成立？\n\n$$\\Delta_g=E(h-1,d).$$",
+      "title": "Narayan 关于扩充生成元组差值集的猜想 18.3"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-095126-BB28-NarayanExpandedGeneratorDeltaSet",
+  "review_scope": {
+    "boundary_cases": "The admissible domain includes k=2 and h=2. Value zero has only length zero and contributes no gap. An equal initial Euclidean pair contributes its common positive value.",
+    "correspondence": {
+      "conclusion": "The proposition requires equality of the expanded tuple's global delta set and E(h−1,d) for every permitted choice of parameters.",
+      "correspondence": "Fin (k+2) indexes all entries including ah. The weighted-sum fiber and length image feed the strict adjacent-gap predicate. Euclidean recursion fixes the equal pair and therefore contributes exactly its finite trajectory's coordinate values.",
+      "definitions": "Use nonnegative multiplicities in every displayed coordinate, sum them for lengths, and take positive gaps between successive distinct lengths over all represented values. E(e,d) collects positive coordinates on the subtractive Euclidean trajectory.",
+      "hypotheses": "The target uses positive integral a,h,d,k with gcd(a,d)=1, 1<k<a and 1<h, the parameter domain inherited from §3.",
+      "reviewer": "site-review-Q-fj_IYNkMLtkuiuZsxTT7Sgx7z58zQlkHKgJFMjrjs",
+      "scope": "The target is the expanded-tuple conjecture on p. 22. The main theorem on p. 17 concerns the original atom tuple, and Conjectures 18.1 and 18.2 concern the catenary spectrum.",
+      "source_statement": "Ashwin Narayan's arXiv:2610.02495v1, §18, Conjecture 18.3, p. 22, displays the tuple (a, ah, ah+d, …, ah+kd) and asserts Δ(Sₕ)=E(e,d). Section 3 sets e=h−1."
+    },
+    "dependencies": "The target uses Mathlib natural arithmetic, finite sums and set image. The proposed proof imports a fixed TrureTuring refutation of the same universal equality.",
+    "domains": "The four parameters are positive naturals. Represented values, coordinate multiplicities, lengths, positive gap sizes and Euclidean coordinates are natural numbers.",
+    "nonvacuity": "The admissible tuple (3,2,2,2) gives the expanded tuple (3,6,8,10). Both lengths 1 and 2 occur at value 6, and the initial Euclidean pair is (1,2).",
+    "preparer": "site-publication-46a847f2b7ddb2486181c977b30f1d30429cd5b1",
+    "reviewer": "site-review-Q-fj_IYNkMLtkuiuZsxTT7Sgx7z58zQlkHKgJFMjrjs",
+    "source_sha256": "0da4c3eb6c2a4d0969db3572516db86b83c605cd7923d6a3ba54722b0b87bc19",
+    "target_digest": "ccace67d7e69608cdced159b72a99998cdbc28c73dfa4c312bfe1f2afbe02367"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ashwin Narayan"
+    ],
+    "locator": "Section 18, p. 22, Conjecture 18.3, the equality for the tuple containing ah.",
+    "path": "README.md",
+    "prior_credit": "Ashwin Narayan posed the equality as Conjecture 18.3 in arXiv:2610.02495v1. TrureTuring's D5.S3.Arith.Additive.NarayanExpandedGeneratorDeltaRefutation.result at 837f9c718ae0607cf45876459311ba4677717d22 later refuted the universal assertion. The tuple (3,6,8,10) has delta set {1} by a length-normalization argument over all represented values, while E(1,2) contains 2.",
+    "revision": "46a847f2b7ddb2486181c977b30f1d30429cd5b1",
+    "sha256": "0da4c3eb6c2a4d0969db3572516db86b83c605cd7923d6a3ba54722b0b87bc19"
+  },
+  "source_digest": "0da4c3eb6c2a4d0969db3572516db86b83c605cd7923d6a3ba54722b0b87bc19",
+  "sources": {
+    "README.md": {
+      "sha256": "0da4c3eb6c2a4d0969db3572516db86b83c605cd7923d6a3ba54722b0b87bc19"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.ModEq\nimport Mathlib.Algebra.BigOperators.Fin\n\nopen scoped BigOperators\n\n/-- The tuple `(a, a*h, a*h+d, ..., a*h+k*d)` retains the `a*h` coordinate. -/\ndef NarayanExpandedDelta.generators (a h d k : ℕ) (i : Fin (k + 2)) : ℕ :=\n  if i.val = 0 then a else a * h + (i.val - 1) * d\n\n/-- Coordinate factorizations of `n` using the displayed tuple. -/\ndef NarayanExpandedDelta.Z {p : ℕ} (g : Fin p → ℕ) (n : ℕ) : Set (Fin p → ℕ) :=\n  {z | ∑ i, z i * g i = n}\n\n/-- The set of distinct factorization lengths of `n`. -/\ndef NarayanExpandedDelta.L {p : ℕ} (g : Fin p → ℕ) (n : ℕ) : Set ℕ :=\n  (fun z : Fin p → ℕ => ∑ i, z i) '' NarayanExpandedDelta.Z g n\n\n/-- Positive gaps between successive distinct lengths over all represented values. -/\ndef NarayanExpandedDelta.delta {p : ℕ} (g : Fin p → ℕ) : Set ℕ :=\n  {q | ∃ n l₁ l₂ : ℕ, l₁ ∈ NarayanExpandedDelta.L g n ∧\n    l₂ ∈ NarayanExpandedDelta.L g n ∧ l₁ < l₂ ∧ q = l₂ - l₁ ∧\n    ∀ l : ℕ, l ∈ NarayanExpandedDelta.L g n → ¬ (l₁ < l ∧ l < l₂)}\n\n/-- Subtract the smaller coordinate from the larger one and fix the diagonal. -/\ndef NarayanExpandedDelta.euclidStep (s : ℕ × ℕ) : ℕ × ℕ :=\n  if s.2 < s.1 then (s.1 - s.2, s.2)\n  else if s.1 < s.2 then (s.1, s.2 - s.1)\n  else s\n\n/-- The subtractive Euclidean states starting at `(e, d)`. -/\ndef NarayanExpandedDelta.euclidState (e d : ℕ) : ℕ → ℕ × ℕ\n  | 0 => (e, d)\n  | i + 1 => NarayanExpandedDelta.euclidStep (NarayanExpandedDelta.euclidState e d i)\n\n/-- All positive coordinates visited, including those of the initial and terminal states. -/\ndef NarayanExpandedDelta.E (e d : ℕ) : Set ℕ :=\n  {q | 0 < q ∧ ∃ i : ℕ,\n    (NarayanExpandedDelta.euclidState e d i).1 = q ∨\n    (NarayanExpandedDelta.euclidState e d i).2 = q}\n\n/-- Narayan's Conjecture 18.3 with the parameter restrictions of Section 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a h d k : ℕ, 0 < a → 0 < h → 0 < d → 0 < k →\n    Nat.Coprime a d → 1 < k → k < a → 1 < h →\n      NarayanExpandedDelta.delta (NarayanExpandedDelta.generators a h d k) =\n        NarayanExpandedDelta.E (h - 1) d\n",
+    "state": "preparing",
+    "target_digest": "ccace67d7e69608cdced159b72a99998cdbc28c73dfa4c312bfe1f2afbe02367"
+  },
+  "target_id": "proposition"
+}
